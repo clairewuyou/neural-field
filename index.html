@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEURAL FIELD · Gesture Interaction</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- ml5.js: 手部姿态检测 -->
+  <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
+  <!-- three.js: 3D 神经网络模型 -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="overlay">
+    <h1>N E U R A L&nbsp;&nbsp;F I E L D</h1>
+    <p>Open palm / Fist → zoom &nbsp;·&nbsp; Move palm → slide &nbsp;·&nbsp; Point &amp; drag → rotate &nbsp;·&nbsp; Zoom in to open the photo point &nbsp;·&nbsp; Palm down → show this &nbsp;·&nbsp; Palm up → hide</p>
+  </div>
+
+  <div id="cam-panel">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="cam-canvas" width="320" height="240"></canvas>
+  </div>
+
+  <script type="module" src="sketch.js"></script>
+</body>
+</html>
