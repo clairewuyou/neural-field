@@ -102,58 +102,19 @@ body {
   pointer-events: auto;
 }
 
+/* 相机与手势说明：与引言并列的一行小字，无单独区块、无圆点 */
 #intro .intro-hint {
-  font-size: 10px;
-  letter-spacing: 0.25em;
-  color: #5a7194;
-}
-
-/* 手势控制说明：三枚胶囊键横向排列 */
-.gesture-guide {
-  text-align: center;
-}
-
-.gesture-guide .guide-title {
-  font-size: 10px;
-  letter-spacing: 0.35em;
-  text-indent: 0.35em;
-  color: #5a7194;
-  margin-bottom: 16px;
-}
-
-.gesture-guide ul {
-  list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 28px;
-}
-
-.gesture-guide li {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-
-.gesture-guide .g-key {
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: #9fd8ff;
-  border: 1px solid rgba(120, 200, 255, 0.35);
-  border-radius: 4px;
-  padding: 9px 16px;
-  background: rgba(80, 160, 255, 0.06);
-  text-shadow: 0 0 14px rgba(80, 180, 255, 0.45);
-  box-shadow: inset 0 0 16px rgba(80, 180, 255, 0.08);
-}
-
-.gesture-guide em {
-  font-style: normal;
+  gap: 12px 28px;
   font-size: 10px;
   letter-spacing: 0.22em;
-  text-indent: 0.22em;
-  color: #6f8fae;
+  color: #5a7194;
+}
+
+#intro .intro-hint .hint-strong {
+  color: #7fa8d8;
 }
 
 #intro .intro-text {
