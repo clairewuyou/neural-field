@@ -115,6 +115,7 @@ body {
 
 #intro .intro-hint .hint-strong {
   color: #7fa8d8;
+  flex-basis: 100%; /* CAMERA REQUIRED 单独一行 */
 }
 
 #intro .intro-text {
