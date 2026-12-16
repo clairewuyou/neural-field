@@ -13,7 +13,7 @@ body {
   font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
 }
 
-/* 入口落地页：标题 + 进入按钮 */
+/* Landing page: title + enter button */
 #landing {
   position: fixed;
   inset: 0;
@@ -76,7 +76,7 @@ body {
     inset 0 0 22px rgba(80, 180, 255, 0.12);
 }
 
-/* 进入后的第二页：相机提示 + 引言 + 进入按钮 */
+/* Intro page after landing: camera hint + quote + begin button */
 #intro {
   position: fixed;
   inset: 0;
@@ -123,7 +123,7 @@ body {
   display: block;
 }
 
-/* 隐藏的说明面板：默认透明，手掌下移时淡入（.show） */
+/* Hidden instruction panel: transparent by default, fades in on palm-down (.show) */
 #overlay {
   position: fixed;
   top: 28px;
@@ -172,7 +172,7 @@ body {
   height: 180px;
 }
 
-/* 视频保持解码但完全隐藏（仅用于检测，不再显示画面） */
+/* Video stays decoding but is fully hidden (used only for detection, never shown) */
 #video {
   position: absolute;
   inset: 0;
