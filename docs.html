@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DO YOU STILL REMEMBER THEM? · Documentation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #04060f;
+      color: #b8cfe8;
+      font-family: "Helvetica Neue", "PingFang SC", "Helvetica", "Microsoft YaHei", sans-serif;
+      font-weight: 300;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: rgba(90, 170, 255, 0.35); color: #eaf6ff; }
+
+    /* ---------- layout ---------- */
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    section { padding: 64px 0; border-bottom: 1px solid rgba(120, 170, 255, 0.08); }
+    section:last-of-type { border-bottom: none; }
+
+    .section-no {
+      font-size: 11px;
+      letter-spacing: 0.45em;
+      color: #3f5578;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 6.4vw, 60px);
+      font-weight: 100;
+      letter-spacing: 0.14em;
+      line-height: 1.45;
+      color: #dceeff;
+      text-shadow: 0 0 46px rgba(90, 170, 255, 0.5);
+    }
+    h2 {
+      font-size: clamp(19px, 2.6vw, 26px);
+      font-weight: 200;
+      letter-spacing: 0.22em;
+      color: #9fd8ff;
+      text-shadow: 0 0 24px rgba(80, 180, 255, 0.35);
+      margin-bottom: 18px;
+    }
+    h3 {
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      color: #7fa8d8;
+      margin: 28px 0 10px;
+    }
+    p { color: #a8bedd; margin-bottom: 14px; }
+    strong { color: #dff0ff; font-weight: 500; }
+    em { color: #9fd8ff; font-style: normal; }
+    a { color: #8fd0ff; text-decoration: none; border-bottom: 1px solid rgba(140, 210, 255, 0.35); }
+    a:hover { color: #ffffff; border-bottom-color: #8fd0ff; }
+
+    /* ---------- hero ---------- */
+    .hero {
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(120, 170, 255, 0.1);
+    }
+    .hero-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      pointer-events: none;
+    }
+    .hero-glow.a { width: 520px; height: 520px; left: -140px; top: -120px; background: rgba(64, 110, 255, 0.22); }
+    .hero-glow.b { width: 460px; height: 460px; right: -160px; bottom: -140px; background: rgba(170, 70, 255, 0.18); }
+    .hero-glow.c { width: 300px; height: 300px; left: 45%; top: 60%; background: rgba(40, 200, 220, 0.12); }
+    .hero-inner { position: relative; padding: 80px 0; }
+    .overline {
+      font-size: 10px;
+      letter-spacing: 0.5em;
+      text-indent: 0.5em;
+      color: #5a7194;
+      margin-bottom: 26px;
+    }
+    .hero-sub {
+      margin-top: 26px;
+      font-size: clamp(12px, 1.6vw, 16px);
+      letter-spacing: 0.42em;
+      color: #7fa8d8;
+    }
+    .hero-cta { margin-top: 44px; display: flex; gap: 18px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 40px;
+      font-size: 11px;
+      letter-spacing: 0.5em;
+      text-indent: 0.5em;
+      color: #9fd8ff;
+      border: 1px solid rgba(120, 200, 255, 0.35);
+      border-radius: 2px;
+      background: transparent;
+      transition: all 0.35s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      color: #eaf6ff;
+      border-color: rgba(150, 225, 255, 0.85);
+      box-shadow: 0 0 30px rgba(80, 180, 255, 0.35);
+      background: rgba(90, 180, 255, 0.1);
+    }
+    .btn.ghost { color: #5a7194; border-color: rgba(90, 113, 148, 0.3); }
+    .btn.ghost:hover { color: #cfe4ff; border-color: rgba(140, 190, 255, 0.6); box-shadow: none; background: transparent; }
+
+    /* ---------- table ---------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(120, 170, 255, 0.12);
+    }
+    th {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #5a7194;
+      font-weight: 400;
+    }
+    td:first-child { color: #9fd8ff; letter-spacing: 0.06em; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* ---------- stat chips ---------- */
+    .stats { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+    .stat {
+      min-width: 132px;
+      padding: 14px 18px;
+      border: 1px solid rgba(120, 180, 255, 0.16);
+      border-radius: 6px;
+      background: rgba(90, 160, 255, 0.04);
+    }
+    .stat b { display: block; font-size: 24px; font-weight: 200; color: #dceeff; }
+    .stat span { font-size: 10px; letter-spacing: 0.16em; color: #6f8fae; }
+
+    /* ---------- flow ---------- */
+    .flow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 18px 0 4px; }
+    .flow-step {
+      flex: 1 1 150px;
+      border: 1px solid rgba(120, 180, 255, 0.18);
+      border-radius: 6px;
+      padding: 16px 18px;
+      background: rgba(70, 120, 255, 0.05);
+    }
+    .flow-step .no { font-size: 10px; letter-spacing: 0.3em; color: #5a7194; }
+    .flow-step .t { font-size: 14px; color: #cfe8ff; margin-top: 6px; letter-spacing: 0.06em; }
+    .flow-step .d { font-size: 11px; color: #7f96b8; margin-top: 6px; line-height: 1.7; }
+    .flow-arrow { color: #3d5573; font-size: 18px; }
+
+    /* ---------- footer ---------- */
+    footer {
+      padding: 40px 0 60px;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: #3f5578;
+    }
+    footer a { border: none; }
+
+    @media (max-width: 640px) {
+      .flow { flex-direction: column; align-items: stretch; }
+      .flow-arrow { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-glow a"></div>
+  <div class="hero-glow b"></div>
+  <div class="hero-glow c"></div>
+  <div class="wrap hero-inner">
+    <div class="overline">DOCUMENTATION</div>
+    <h1>DO YOU STILL<br />REMEMBER THEM?</h1>
+    <p class="hero-sub">ENTER THE HALL OF MEMORIES</p>
+    <div class="hero-cta">
+      <a class="btn" href="./">ENTER THE EXPERIENCE</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 01 · CONCEPT -->
+  <section>
+    <div class="section-no">01 · CONCEPT</div>
+    <h2>THE HALL OF MEMORIES</h2>
+    <p>
+      Memories are rarely clear. What remains of them may be only <em>a general impression</em> —
+      scattered fragments that influence and intertwine with one another, and together make up
+      who each of us is. This piece turns that idea into a living 3D sculpture: a luminous neural
+      network where each cluster hides a forgotten photograph, dissolved into and re-emerging from
+      particles of light.
+    </p>
+    <p>
+      Six photographs rest inside the network — one inside the central core, five inside the outer
+      clusters. When seen from afar, each photograph is only a large, warm point of light.
+      Zooming in is the act of remembering: the point blooms into a cloud of particles that, when
+      the medium is calm and focused, becomes the photograph itself again.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>HIDDEN PHOTOGRAPHS</span></div>
+      <div class="stat"><b>7</b><span>NEURON CLUSTERS</span></div>
+      <div class="stat"><b>~600K+</b><span>PHOTO PARTICLES</span></div>
+      <div class="stat"><b>2</b><span>ZOOM LEVELS</span></div>
+    </div>
+  </section>
+
+  <!-- 02 · THE FLOW -->
+  <section>
+    <div class="section-no">02 · EXPERIENCE FLOW</div>
+    <h2>THREE ACTS</h2>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="no">ACT I</div>
+        <div class="t">The Question</div>
+        <div class="d">A title hangs in the dark: <em>DO YOU STILL REMEMBER THEM?</em></div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="no">ACT II</div>
+        <div class="t">The Premise</div>
+        <div class="d">A short quote on the nature of memory, plus the camera &amp; gesture prerequisites.</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="no">ACT III</div>
+        <div class="t">The Hall</div>
+        <div class="d">The neural network awakens — orbit it, zoom in, and let the photographs remember themselves.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · INTERACTION -->
+  <section>
+    <div class="section-no">03 · INTERACTION</div>
+    <h2>GESTURES &amp; MOUSE</h2>
+
+    <h3>HAND GESTURES (camera)</h3>
+    <table>
+      <thead><tr><th>GESTURE</th><th>ACTION</th></tr></thead>
+      <tbody>
+        <tr><td>OPEN PALM</td><td>Zoom in to the near level — photos begin to unfold</td></tr>
+        <tr><td>FIST</td><td>Zoom out to the far level — photos fold back into light points</td></tr>
+        <tr><td>OPEN PALM + MOVE <span style="color:#5a7194">(far level)</span></td><td>Slide the model horizontally</td></tr>
+        <tr><td>OPEN PALM + MOVE <span style="color:#5a7194">(near level)</span></td><td>Rotate the model — horizontal drag yaws, vertical drag pitches</td></tr>
+        <tr><td>POINT &amp; DRAG</td><td>Rotate the model at any level, with inertial glide on release</td></tr>
+        <tr><td>PINCH</td><td>Neutral pose — ignored by the scene, used as a resting gesture</td></tr>
+      </tbody>
+    </table>
+
+    <h3>MOUSE</h3>
+    <table>
+      <thead><tr><th>INPUT</th><th>ACTION</th></tr></thead>
+      <tbody>
+        <tr><td>WHEEL UP / DOWN</td><td>Snap between the two zoom levels (near / far)</td></tr>
+        <tr><td>LEFT DRAG</td><td>Rotate the model (yaw + pitch)</td></tr>
+        <tr><td>RIGHT / MIDDLE / SHIFT+LEFT DRAG</td><td>Pan (slide) the model</td></tr>
+      </tbody>
+    </table>
+
+    <h3>TWO ZOOM LEVELS</h3>
+    <table>
+      <thead><tr><th>LEVEL</th><th>SCALE</th><th>STATE</th></tr></thead>
+      <tbody>
+        <tr><td>FAR</td><td>1.0×</td><td>Default. Universe bright and colorful; photos folded into light points; palm movement slides</td></tr>
+        <tr><td>NEAR</td><td>2.1×</td><td>Photos fully unfold; background dims to 30%; palm movement rotates</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 04 · THE SCENE -->
+  <section>
+    <div class="section-no">04 · THE SCENE</div>
+    <h2>A LIVING NEURAL CONSTELLATION</h2>
+
+    <h3>THE NETWORK</h3>
+    <p>
+      Seven neuron clusters — one large core cluster (~130 neurons) and six outer clusters
+      (~90 each, ~670 in total) — are connected by synapses: two nearest neighbors per neuron,
+      plus long-range links between core and outer clusters and between neighboring outer clusters.
+      Slow impulses travel the synapses, and every neuron breathes with its own phase.
+    </p>
+
+    <h3>THE PARTICLE UNIVERSE</h3>
+    <p>
+      Behind it, a colorful universe of roughly 28,000 particles: <strong>24 nebula clouds</strong>
+      (~19,000 particles, full-hue-wheel, high saturation), <strong>7,000 stardust</strong> points,
+      <strong>2,900 near-field dust</strong> particles in three parallax layers, and a sparse
+      starfield. Every particle twinkles independently — each has its own phase and frequency
+      (~2.3–7 s cycles), driven on the GPU. The layers counter-rotate slowly, and the whole
+      background <em>dims as you zoom in</em> to focus attention on the memories, and re-blooms
+      as you zoom out.
+    </p>
+
+    <h3>THE MEMORY LINKS</h3>
+    <p>
+      The six photograph clusters are wired together: warm gold-to-cluster-hue gradient lines connect
+      the core to every outer photo and link the outer photos in a ring. Fourteen bright golden
+      pulses continuously travel these lines — the signals between memories.
+    </p>
+  </section>
+
+  <!-- 05 · THE PHOTOGRAPHS -->
+  <section>
+    <div class="section-no">05 · THE PHOTOGRAPHS</div>
+    <h2>POINT-CLOUD PHOTOGRAPHS</h2>
+    <p>
+      Each photograph is rebuilt pixel-by-pixel as a dense point cloud — every sampled pixel becomes
+      a glowing particle that keeps its true color, arranged in the photo's own aspect ratio.
+    </p>
+
+    <h3>HIDDEN AS LIGHT POINTS</h3>
+    <p>
+      Collapsed, each cloud stacks into a single large warm-gold light point. Light points are
+      brightest and largest when zoomed out (their world size is compensated against the model
+      scale), marking exactly where the memories sleep.
+    </p>
+
+    <h3>FROM LIGHT POINTS TO PHOTOGRAPHS</h3>
+    <p>Zooming in unfolds each point into the photograph. The unveiling is choreographed:</p>
+    <table>
+      <thead><tr><th>STAGE</th><th>BEHAVIOR</th></tr></thead>
+      <tbody>
+        <tr><td>Unfold (1.3×–2.1×)</td><td>The cloud expands from the light point; particles fade from gold back to the photo's true colors</td></tr>
+        <tr><td>Breathing</td><td>A subtle ±3% breathing shimmer that decays to stillness as the photo fully opens — the clearest frame is the stillest one</td></tr>
+        <tr><td>At rest</td><td>Particle updates freeze entirely (hundreds of thousands of points stop re-uploading per frame)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>DEPTH, NOT SLABS</h3>
+    <p>
+      Depth is not a uniform volume but a <em>curved wave surface</em>: the whole photograph bends
+      along a diagonal sine wave, so it sweeps through front and back in smooth curves — a curved
+      profile, never a brick. A thin layer of per-particle jitter, rare exponential floaters, and a
+      luminance relief (bright pixels lean slightly forward) add an uneven, organic depth.
+    </p>
+
+    <h3>EDGES DISSOLVE</h3>
+    <p>
+      The photograph has no hard border. Toward the edges, particles are randomly culled
+      (up to ~60% at the rim), drift outward beyond the frame, and spread deeper in Z —
+      so the image dissolves gradually into dust instead of ending in a straight line.
+    </p>
+
+    <h3>FOCUS AT THE CENTER</h3>
+    <table>
+      <thead><tr><th>RADIAL ZONE</th><th>TREATMENT</th></tr></thead>
+      <tbody>
+        <tr><td>Center</td><td>1.35× brightness, densest stacking (up to 3× particles per pixel), calmest motion — the sharpest, clearest part</td></tr>
+        <tr><td>Mid</td><td>2× stacking, moderate brightness</td></tr>
+        <tr><td>Edge</td><td>Dimmer, sparsest, deepest focus — dissolving into dust</td></tr>
+      </tbody>
+    </table>
+
+    <h3>PARTICLE SIZE VARIANCE</h3>
+    <p>
+      Three population tiers per photo: ~60% fine dust (0.12–0.45×), ~25% medium (0.5–1.1×),
+      and ~15% giant bokeh orbs (2.5–5.5×) — roughly a 45:1 size ratio. Every particle carries
+      its own size factor (<em>aSize</em>) applied in the vertex shader, so the grain never looks uniform.
+    </p>
+
+    <h3>TRUE COLOR</h3>
+    <p>
+      Sampled pixels are saturated by 1.4× and converted from sRGB to linear before being handed
+      to the renderer — eliminating the double gamma wash-out — while the sampling itself preserves
+      each photo's original aspect ratio.
+    </p>
+  </section>
+
+  <!-- 06 · TECHNOLOGY -->
+  <section>
+    <div class="section-no">06 · TECHNOLOGY</div>
+    <h2>STACK &amp; CRAFT</h2>
+    <table>
+      <thead><tr><th>LAYER</th><th>CHOICE</th></tr></thead>
+      <tbody>
+        <tr><td>Renderer</td><td>three.js r160 (import maps, native ES modules, no build step)</td></tr>
+        <tr><td>Hand tracking</td><td>ml5.js HandPose (MediaPipe runtime), 1 hand, full model</td></tr>
+        <tr><td>Motion tracking</td><td>Palm-openness state machine (open / fist / neutral) with frame-stability voting; pinch and pointing pose detection</td></tr>
+        <tr><td>Particles</td><td>Custom <em>aSize</em> attribute injected via <code>onBeforeCompile</code>; per-particle phase twinkle for the background universe</td></tr>
+        <tr><td>Color pipeline</td><td>sRGB-sampled pixels saturated ×1.4, converted to linear working space</td></tr>
+        <tr><td>Performance</td><td>Particle updates freeze at rest endpoints; static background layers (no per-frame vertex work); additive blending throughout</td></tr>
+        <tr><td>Camera</td><td>getUserMedia — requires a secure context (HTTPS or localhost)</td></tr>
+        <tr><td>Hosting</td><td>GitHub Pages</td></tr>
+      </tbody>
+    </table>
+
+    <h3>GESTURE TUNING NOTES</h3>
+    <p>
+      The open-palm zoom requires ~4 stable frames in band to avoid accidental triggers. A pinch —
+      thumb and index tips actually touching, held away from the palm center — is deliberately
+      neutral so a relaxed palm never fires a command; a fist is distinguished from a pinch by the
+      thumb's distance to the palm center. Zooming is deliberately two-level: far (1.0×) for the
+      whole constellation, near (2.1×) for reading the photographs.
+    </p>
+  </section>
+
+  <!-- 07 · STRUCTURE -->
+  <section>
+    <div class="section-no">07 · PROJECT</div>
+    <h2>FILES</h2>
+    <table>
+      <thead><tr><th>PATH</th><th>ROLE</th></tr></thead>
+      <tbody>
+        <tr><td>index.html</td><td>Landing page, intro page, scene bootstrap</td></tr>
+        <tr><td>sketch.js</td><td>The entire experience — scene, particles, gestures, interaction</td></tr>
+        <tr><td>style.css</td><td>Landing / intro / scene styling</td></tr>
+        <tr><td>photos/</td><td>The six photographs (IMG_0309 + five outer clusters)</td></tr>
+        <tr><td>docs.html</td><td>This page</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 22px; font-size: 12px; color: #5a7194; letter-spacing: 0.08em;">
+      Source: <a href="https://github.com/clairewuyou/neural-field">github.com/clairewuyou/neural-field</a>
+      &nbsp;·&nbsp; <a href="./">Live experience →</a>
+    </p>
+  </section>
+
+</main>
+
+<footer>NEURAL FIELD · DO YOU STILL REMEMBER THEM? · ENTER THE HALL OF MEMORIES</footer>
+
+</body>
+</html>
