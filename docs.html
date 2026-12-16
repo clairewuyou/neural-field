@@ -170,6 +170,58 @@
     .flow-step .d { font-size: 11px; color: #7f96b8; margin-top: 6px; line-height: 1.7; }
     .flow-arrow { color: #3d5573; font-size: 18px; }
 
+    /* ---------- evolution ---------- */
+    .evo {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .evo-item {
+      border: 1px solid rgba(120, 170, 255, 0.16);
+      border-radius: 10px;
+      padding: 16px;
+      background: rgba(70, 120, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .evo-tag {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #5a7194;
+      margin-bottom: 12px;
+    }
+    .shot {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid rgba(120, 180, 255, 0.18);
+      display: block;
+    }
+    .shot-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .evo-item h3 { margin: 16px 0 10px; }
+    .evo-item ul { list-style: none; margin-bottom: 16px; }
+    .evo-item li {
+      font-size: 12px;
+      color: #8ba3c4;
+      padding-left: 14px;
+      position: relative;
+      margin-bottom: 7px;
+      line-height: 1.6;
+    }
+    .evo-item li::before {
+      content: "—";
+      position: absolute;
+      left: 0;
+      color: #3f5a86;
+    }
+    .evo-item .btn { margin-top: auto; align-self: flex-start; font-size: 10px; padding: 9px 18px; }
+    .evo-note {
+      margin-top: 14px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      color: #4a5f7e;
+    }
+
     /* ---------- footer ---------- */
     footer {
       padding: 40px 0 60px;
@@ -254,9 +306,66 @@
     </div>
   </section>
 
-  <!-- 03 · INTERACTION -->
+
+  <!-- 03 · EVOLUTION -->
   <section>
-    <div class="section-no">03 · INTERACTION</div>
+    <div class="section-no">03 · EVOLUTION</div>
+    <h2>THREE STAGES, ONE MEMORY</h2>
+    <p>Built in rapid, iterative passes. Each stage is a real, playable build —
+      screenshots below are captures of the archived builds. <em>Launch any of them.</em></p>
+
+    <div class="evo">
+      <article class="evo-item">
+        <div class="evo-tag">STAGE 01 · FIRST LIGHT</div>
+        <img class="shot" src="docs-assets/stage-v1.png" alt="Stage 1 — the first working build: gestures, one hidden photo, plain starfield" loading="lazy" />
+        <h3>THE NETWORK WAKES</h3>
+        <ul>
+          <li>Gesture-only control: palm = zoom in, fist = zoom out (1.2× steps), one finger = rotate, palm = slide</li>
+          <li>One hidden photograph (IMG_0309) folded into the core cluster</li>
+          <li>400-star backdrop, cyan synapse network with travelling signal pulses</li>
+          <li>Always-on NEURAL FIELD title + instruction overlay</li>
+          <li>Camera preview panel with live hand skeleton</li>
+        </ul>
+        <a class="btn ghost" href="./archive/v1/index.html">LAUNCH STAGE 1 →</a>
+      </article>
+
+      <article class="evo-item">
+        <div class="evo-tag">STAGE 02 · THE GOLDEN SEED</div>
+        <img class="shot" src="docs-assets/stage-v2.png" alt="Stage 2 — the photo collapses into a single large golden light point" loading="lazy" />
+        <h3>A PHOTO TRAPPED IN A SPARK</h3>
+        <ul>
+          <li>The photograph collapses into a single large warm-gold “seed” light point — zooming in blooms it open</li>
+          <li>Mouse support added — wheel to zoom, left-drag to rotate, right-drag to pan</li>
+          <li>The interface disappears: no on-screen text, instructions live behind a hidden palm-down gesture</li>
+          <li>Hand-tracking reliability fix — a relaxed palm is no longer misread as a pinch</li>
+          <li>Denser sampling (480px) + sharper point sprite for a clearer photo</li>
+        </ul>
+        <a class="btn ghost" href="./archive/v2/index.html">LAUNCH STAGE 2 →</a>
+      </article>
+
+      <article class="evo-item">
+        <div class="evo-tag">STAGE 03 · THE HALL OF MEMORIES</div>
+        <div class="shot-duo">
+          <img class="shot" src="docs-assets/scene-far.png" alt="Far level — photos folded into light points, universe glowing" loading="lazy" />
+          <img class="shot" src="docs-assets/scene-near.png" alt="Near level — photographs fully unfolded, background dimmed" loading="lazy" />
+        </div>
+        <h3>SIX MEMORIES, ONE CONSTELLATION</h3>
+        <ul>
+          <li>Six photograph clusters — one core plus five outer — wired together by golden pulse highways</li>
+          <li>~28,000-particle animated universe: 24 nebula clouds, 7,000 stardust, 2,900 parallax dust, per-particle twinkle</li>
+          <li>Two zoom levels: far keeps the universe ablaze; near dims it to 30% and unfolds the photos</li>
+          <li>Curved-wave depth, dissolving edges, center-bright focus, giant-to-dust particle scale range</li>
+          <li>Landing + intro pages; the whole experience guided by hands alone</li>
+        </ul>
+        <a class="btn" href="./">LAUNCH CURRENT →</a>
+      </article>
+    </div>
+    <p class="evo-note">STAGES 1–2 WERE RECONSTRUCTED FROM THE BUILD HISTORY AND ARCHIVED AND PLAYABLE AT /archive/v1/ AND /archive/v2/.</p>
+  </section>
+
+  <!-- 04 · INTERACTION -->
+  <section>
+    <div class="section-no">04 · INTERACTION</div>
     <h2>GESTURES &amp; MOUSE</h2>
 
     <h3>HAND GESTURES (camera)</h3>
@@ -292,9 +401,9 @@
     </table>
   </section>
 
-  <!-- 04 · THE SCENE -->
+  <!-- 05 · THE SCENE -->
   <section>
-    <div class="section-no">04 · THE SCENE</div>
+    <div class="section-no">05 · THE SCENE</div>
     <h2>A LIVING NEURAL CONSTELLATION</h2>
 
     <h3>THE NETWORK</h3>
@@ -324,9 +433,9 @@
     </p>
   </section>
 
-  <!-- 05 · THE PHOTOGRAPHS -->
+  <!-- 06 · THE PHOTOGRAPHS -->
   <section>
-    <div class="section-no">05 · THE PHOTOGRAPHS</div>
+    <div class="section-no">06 · THE PHOTOGRAPHS</div>
     <h2>POINT-CLOUD PHOTOGRAPHS</h2>
     <p>
       Each photograph is rebuilt pixel-by-pixel as a dense point cloud — every sampled pixel becomes
@@ -391,9 +500,9 @@
     </p>
   </section>
 
-  <!-- 06 · TECHNOLOGY -->
+  <!-- 07 · TECHNOLOGY -->
   <section>
-    <div class="section-no">06 · TECHNOLOGY</div>
+    <div class="section-no">07 · TECHNOLOGY</div>
     <h2>STACK &amp; CRAFT</h2>
     <table>
       <thead><tr><th>LAYER</th><th>CHOICE</th></tr></thead>
@@ -421,7 +530,7 @@
 
   <!-- 07 · STRUCTURE -->
   <section>
-    <div class="section-no">07 · PROJECT</div>
+    <div class="section-no">08 · PROJECT</div>
     <h2>FILES</h2>
     <table>
       <thead><tr><th>PATH</th><th>ROLE</th></tr></thead>
