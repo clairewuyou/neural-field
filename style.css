@@ -52,7 +52,7 @@ body {
   text-shadow: 0 0 24px rgba(80, 160, 255, 0.4);
 }
 
-#enter-btn {
+.cta-btn {
   margin-top: 54px;
   padding: 15px 72px;
   font-family: inherit;
@@ -67,7 +67,7 @@ body {
   transition: all 0.4s ease;
 }
 
-#enter-btn:hover {
+.cta-btn:hover {
   color: #eaf6ff;
   border-color: rgba(150, 225, 255, 0.85);
   background: rgba(90, 180, 255, 0.12);
@@ -76,11 +76,45 @@ body {
     inset 0 0 22px rgba(80, 180, 255, 0.12);
 }
 
-#landing .hint {
-  margin-top: 28px;
+/* 进入后的第二页：相机提示 + 引言 + 进入按钮 */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 46px;
+  text-align: center;
+  padding: 0 32px;
+  background:
+    radial-gradient(ellipse at 50% 38%, rgba(40, 70, 160, 0.28), transparent 60%),
+    radial-gradient(ellipse at 50% 62%, rgba(120, 40, 160, 0.14), transparent 55%),
+    #04060f;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.4s ease;
+}
+
+#intro.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#intro .intro-hint {
   font-size: 10px;
-  letter-spacing: 0.22em;
-  color: #44587a;
+  letter-spacing: 0.25em;
+  color: #5a7194;
+}
+
+#intro .intro-text {
+  max-width: 640px;
+  font-size: clamp(15px, 2.2vw, 19px);
+  line-height: 2.1;
+  letter-spacing: 0.08em;
+  color: #cfe4ff;
+  text-shadow: 0 0 30px rgba(90, 170, 255, 0.35);
 }
 
 #scene {

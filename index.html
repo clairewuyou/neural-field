@@ -21,9 +21,14 @@
     <div class="landing-inner">
       <h1>DO YOU STILL<br />REMEMBER THEM?</h1>
       <p class="subtitle">ENTER THE HALL OF MEMORIES</p>
-      <button id="enter-btn" type="button">ENTER</button>
-      <p class="hint">CAMERA REQUIRED &nbsp;·&nbsp; HAND GESTURES CONTROL THE SCENE</p>
+      <button id="enter-btn" class="cta-btn" type="button">ENTER</button>
     </div>
+  </div>
+
+  <div id="intro">
+    <p class="intro-hint">CAMERA REQUIRED &nbsp;·&nbsp; HAND GESTURES CONTROL THE SCENE</p>
+    <p class="intro-text">回忆很多时候并不清晰，它们留下的可能只有一个大致的印象，回忆之间共同影响和交融，构成了我们每一个人。</p>
+    <button id="intro-enter" class="cta-btn" type="button">进入</button>
   </div>
 
   <div id="overlay">
@@ -37,10 +42,16 @@
   </div>
 
   <script>
+    const landing = document.getElementById("landing");
+    const intro = document.getElementById("intro");
     document.getElementById("enter-btn").addEventListener("click", () => {
-      const landing = document.getElementById("landing");
       landing.classList.add("hidden");
+      intro.classList.add("visible");
       setTimeout(() => landing.remove(), 1500);
+    });
+    document.getElementById("intro-enter").addEventListener("click", () => {
+      intro.classList.remove("visible");
+      setTimeout(() => intro.remove(), 1500);
     });
   </script>
   <script type="module" src="sketch.js"></script>
