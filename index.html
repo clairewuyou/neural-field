@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NEURAL FIELD · Gesture Interaction</title>
+  <title>DO YOU STILL REMEMBER THEM? · Enter the Hall of Memories</title>
   <link rel="stylesheet" href="style.css" />
   <!-- ml5.js: 手部姿态检测 -->
   <script src="https://unpkg.com/ml5@1/dist/ml5.min.js"></script>
@@ -17,6 +17,15 @@
   </script>
 </head>
 <body>
+  <div id="landing">
+    <div class="landing-inner">
+      <h1>DO YOU STILL<br />REMEMBER THEM?</h1>
+      <p class="subtitle">ENTER THE HALL OF MEMORIES</p>
+      <button id="enter-btn" type="button">ENTER</button>
+      <p class="hint">CAMERA REQUIRED &nbsp;·&nbsp; HAND GESTURES CONTROL THE SCENE</p>
+    </div>
+  </div>
+
   <div id="overlay">
     <h1>N E U R A L&nbsp;&nbsp;F I E L D</h1>
     <p>Open palm / Fist → zoom &nbsp;·&nbsp; Move palm → slide &nbsp;·&nbsp; Point &amp; drag → rotate &nbsp;·&nbsp; Zoom in to open the photo point &nbsp;·&nbsp; Palm down → show this &nbsp;·&nbsp; Palm up → hide</p>
@@ -27,6 +36,13 @@
     <canvas id="cam-canvas" width="320" height="240"></canvas>
   </div>
 
+  <script>
+    document.getElementById("enter-btn").addEventListener("click", () => {
+      const landing = document.getElementById("landing");
+      landing.classList.add("hidden");
+      setTimeout(() => landing.remove(), 1500);
+    });
+  </script>
   <script type="module" src="sketch.js"></script>
 </body>
 </html>

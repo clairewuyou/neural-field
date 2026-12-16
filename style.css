@@ -13,6 +13,76 @@ body {
   font-family: "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
 }
 
+/* 入口落地页：标题 + 进入按钮 */
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(40, 70, 160, 0.28), transparent 60%),
+    radial-gradient(ellipse at 50% 60%, rgba(120, 40, 160, 0.14), transparent 55%),
+    #04060f;
+  transition: opacity 1.4s ease;
+}
+
+#landing.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#landing h1 {
+  font-size: clamp(26px, 6vw, 60px);
+  font-weight: 100;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  color: #dceeff;
+  text-shadow: 0 0 46px rgba(90, 170, 255, 0.55);
+}
+
+#landing .subtitle {
+  margin-top: 22px;
+  font-size: clamp(10px, 1.5vw, 14px);
+  letter-spacing: 0.55em;
+  text-indent: 0.55em;
+  color: #7fa8d8;
+  text-shadow: 0 0 24px rgba(80, 160, 255, 0.4);
+}
+
+#enter-btn {
+  margin-top: 54px;
+  padding: 15px 72px;
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0.6em;
+  text-indent: 0.6em;
+  color: #9fd8ff;
+  background: transparent;
+  border: 1px solid rgba(120, 200, 255, 0.4);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+#enter-btn:hover {
+  color: #eaf6ff;
+  border-color: rgba(150, 225, 255, 0.85);
+  background: rgba(90, 180, 255, 0.12);
+  box-shadow:
+    0 0 36px rgba(80, 180, 255, 0.4),
+    inset 0 0 22px rgba(80, 180, 255, 0.12);
+}
+
+#landing .hint {
+  margin-top: 28px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: #44587a;
+}
+
 #scene {
   position: fixed;
   inset: 0;
