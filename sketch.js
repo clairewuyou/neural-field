@@ -831,6 +831,7 @@ function palmCenter(kps) {
 }
 
 let lastHands = [];
+let modelReady = false; // 手势模型是否加载完成（看门狗用）
 
 function gotHands(results, error) {
   if (error) {
@@ -946,10 +947,23 @@ function drawCam(results) {
 }
 
 let lastStatus = "";
+const statusEl = document.getElementById("cam-status");
 function setStatus(s) {
   if (s === lastStatus) return;
   lastStatus = s;
-  console.log("[status]", s); // 状态仅输出到控制台
+  if (statusEl) {
+    // 正在正常追踪时隐藏状态字，只在加载中/出错/未检测到手时显示
+    if (s.startsWith("Tracking ·")) {
+      statusEl.textContent = "";
+    } else {
+      statusEl.textContent = s;
+      statusEl.classList.toggle(
+        "error",
+        /error|denied|failed|busy|ended|permission|timed out|ml5/i.test(s)
+      );
+    }
+  }
+  console.log("[status]", s);
 }
 
 async function init() {
@@ -979,6 +993,14 @@ async function init() {
       );
     }
     setStatus("Loading hand model… (a few seconds on first run)");
+    // 手势模型加载看门狗：超过 15 秒无响应则提示排查
+    const modelWatchdog = setTimeout(() => {
+      if (!modelReady) {
+        setStatus(
+          "Hand model is taking too long — check your network or disable ad-blockers, then reload"
+        );
+      }
+    }, 15000);
     const handPose = await ml5.handPose({
       maxHands: 1,
       flipped: false,
@@ -986,9 +1008,21 @@ async function init() {
       modelType: "full",
     });
     handPose.detectStart(video, gotHands);
-    setStatus(`Ready ✓ (${video.videoWidth}x${video.videoHeight})`);
+    modelReady = true;
+    clearTimeout(modelWatchdog);
+    setStatus(`Ready ✓ (${video.videoWidth}x${video.videoHeight}) — raise your hand`);
   } catch (err) {
-    setStatus("Error: " + err.message);
+    const msg = String(err?.message || err);
+    let friendly = msg;
+    if (/permission|denied|notallowed/i.test(msg)) {
+      friendly =
+        "Camera permission denied — click the camera icon in the address bar, choose Allow, then reload";
+    } else if (/notfound|devicenotfound|nodevice/i.test(msg)) {
+      friendly = "No camera found — connect a camera, then reload";
+    } else if (/notreadable|trackstart|aborted|inuse|busy/i.test(msg)) {
+      friendly = "Camera is busy — close other apps using it, then reload";
+    }
+    setStatus("Error: " + friendly);
     console.error(err);
   }
 }
